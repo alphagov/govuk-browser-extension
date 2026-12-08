@@ -12,9 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.node-version'
       - name: Install Dependencies
@@ -37,7 +37,7 @@ jobs:
           CHROME_CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
           CHROME_REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
       - name: Upload & release Firefox
-        uses: wdzeng/firefox-addon@v1
+        uses: wdzeng/firefox-addon@3184ee491b500e080885e046051366a4228c6e5d # v1.2.1
         if: steps.firefox_check.outcome == 'success'
         with:
           addon-guid: ${{ env.FIREFOX_EXTENSION_ID }}
@@ -47,7 +47,7 @@ jobs:
           jwt-secret: ${{ secrets.FIREFOX_JWT_SECRET }}
       - name: Upload & release Chrome
         if: steps.chrome_check.outcome == 'success'
-        uses: mnao305/chrome-extension-upload@v7.0.0
+        uses: mnao305/chrome-extension-upload@f549d5d654694a7722d6abfa64c97409ad5e64c1 # v7.0.0
         with:
           file-path: build/govuk-browser-extension-chrome-${{ env.CURRENT_VERSION }}.zip
           extension-id: ${{ env.CHROME_EXTENSION_ID }}

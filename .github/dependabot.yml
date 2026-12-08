@@ -1,5 +1,14 @@
 version: 2
 updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: daily
+      time: "10:30"
+      timezone: "Europe/London"
+    cooldown:
+      default-days: 3
+
   - package-ecosystem: npm
     directory: /
     # Security updates only: with no `allow` block, all dependencies (prod and
